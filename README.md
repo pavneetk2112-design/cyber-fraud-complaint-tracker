@@ -21,9 +21,16 @@ Check MongoDB is running: open `mongosh` -> should connect. If not: Win+R -> `se
 |---|---|
 | db.py | MongoDB connection + indexes |
 | seed_data.py | 300 sample complaints, 80 victims |
-| app.py | Streamlit app (7 pages) |
+| app.py | Streamlit app (7 pages, photo/document evidence upload) |
+| uploads/ | Uploaded evidence files (one sub-folder per complaint) |
+| .streamlit/config.toml | Theme and upload size settings |
 | practicals/ | Shell scripts for every lab practical (01-08) |
 | VIVA_NOTES.md | Presentation flow + viva Q&A |
 
 ## Syllabus coverage
 Embedded + normalized models (Unit II) - CRUD (III) - aggregation, indexes, $elemMatch, operators (IV) - PyMongo (V) - SQL vs NoSQL discussion (VI).
+
+## Evidence upload (GridFS)
+Photos and documents (png, jpg, pdf, docx, txt, csv, xlsx) are uploaded on the **Register Complaint** page or later from
+**Case Tracking > Add evidence**. Files are stored inside MongoDB using **GridFS** (`fs.files` + `fs.chunks`);
+each complaint keeps the file's `fileId` in its embedded `evidence[]` array. View them on **Evidence Gallery**.

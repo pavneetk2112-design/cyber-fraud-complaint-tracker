@@ -19,3 +19,11 @@
 - **Difference updateOne vs replaceOne?** updateOne modifies fields with operators; replaceOne swaps the entire document.
 - **Limitations of MongoDB?** No complex multi-table joins like SQL, data duplication with embedding, 16 MB document limit.
 - **SQL vs NoSQL?** SQL: fixed schema, joins, ACID tables. NoSQL: flexible schema, horizontal scale, embedded docs.
+
+# Evidence upload (new feature)
+- **How are photos/documents stored?** The file is saved in the `uploads/<complaintId>/` folder; its name, path, type and size are stored inside the complaint's embedded `evidence[]` array.
+- **Why not store the file inside MongoDB?** Documents are limited to 16 MB. Small files could use BSON binary; large files should use GridFS. For this project the folder + metadata approach is simple and fast. (Mention GridFS as future scope.)
+- **How is evidence added later?** `updateOne` with `$push` and `$each` appends several evidence items to the existing array.
+- **Where is the upload page?** Register Complaint (while filing) and Case Tracking > Evidence tab (add more later).
+- **How do you store photos and documents?** With GridFS. It splits a file into 255 KB chunks stored in `fs.chunks`, with metadata in `fs.files`. A normal BSON document is limited to 16 MB, GridFS removes that limit. The complaint keeps only the `fileId` reference.
+- **Why not store files on disk?** GridFS keeps files and data together, so backup, replication and sharding cover the files too.
